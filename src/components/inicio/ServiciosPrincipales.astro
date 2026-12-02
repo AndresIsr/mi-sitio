@@ -1,0 +1,30 @@
+---
+import Seccion from "../ui/Seccion.astro";
+
+const servicios = ["Odontología", "Estética dental", "Estética facial"];
+---
+
+<Seccion id="servicios-principales" etiqueta="Oral Face" titulo="Servicios principales">
+  <div class="grid gap-5 md:grid-cols-3" data-revelar-cascada>
+    {
+      servicios.map((servicio, indice) => (
+        <article class="flex h-full flex-col rounded-marca bg-superficie p-6 shadow-marca borde-marca">
+          <p class="text-sm font-semibold tracking-widest text-texto-suave uppercase">
+            0{indice + 1}
+          </p>
+          <h3 class="mt-4 text-2xl font-bold">{servicio}</h3>
+          <p class="mt-3 flex-1 leading-7 text-texto">
+            {servicio === "Odontología"
+              ? "Limpieza dental y ortodoncia para atender el cuidado de tu sonrisa."
+              : servicio === "Estética dental"
+                ? "Diseño de sonrisa, blanqueamiento dental y restauraciones estéticas."
+                : "Armonización facial, rinomodelación, aumento de labios y otros tratamientos."}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+  <p class="mt-6 max-w-3xl text-sm leading-6 text-texto">
+    Cada tratamiento debe comenzar con una valoración profesional.
+  </p>
+</Seccion>

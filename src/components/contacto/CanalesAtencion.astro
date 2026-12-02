@@ -1,0 +1,32 @@
+---
+import Seccion from "../ui/Seccion.astro";
+
+const telefono = "099 133 5357";
+const telefonoEnlace = "+593991335357";
+---
+
+<Seccion id="telefono-whatsapp" etiqueta="Contacto directo" titulo="Teléfono y WhatsApp">
+  <div class="grid gap-5 md:grid-cols-2">
+    <article class="rounded-marca bg-superficie p-6 shadow-marca borde-marca md:p-8">
+      <h3 class="text-xl font-bold">Llámanos</h3>
+      <a
+        class="mt-4 inline-flex min-h-11 items-center text-lg font-semibold underline underline-offset-4"
+        href={`tel:${telefonoEnlace}`}
+      >
+        {telefono}
+      </a>
+    </article>
+    <article class="rounded-marca bg-superficie p-6 shadow-marca borde-marca md:p-8">
+      <h3 class="text-xl font-bold">Escríbenos por WhatsApp</h3>
+      <a
+        class="mt-4 inline-flex min-h-11 items-center text-lg font-semibold underline underline-offset-4"
+        href={`https://wa.me/${telefonoEnlace.replace("+", "")}`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Iniciar conversación
+        <span class="sr-only"> (se abre en una pestaña nueva)</span>
+      </a>
+    </article>
+  </div>
+</Seccion>

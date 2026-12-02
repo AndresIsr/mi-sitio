@@ -1,0 +1,100 @@
+---
+import Boton from "../ui/Boton.astro";
+import Seccion from "../ui/Seccion.astro";
+
+const servicios = [
+  "Odontología general",
+  "Diseño de sonrisa",
+  "Blanqueamiento dental",
+  "Limpieza dental",
+  "Restauraciones estéticas",
+  "Ortodoncia",
+  "Estética facial",
+  "Armonización facial",
+  "Rinomodelación",
+  "Aumento de labios",
+  "Proyección de mentón",
+  "Ácido hialurónico",
+  "Botox",
+];
+---
+
+<Seccion id="agendar" etiqueta="Cuéntanos cómo ayudarte" titulo="Formulario de contacto">
+  <form
+    id="formulario-contacto"
+    class="mx-auto grid max-w-3xl gap-5 rounded-marca bg-superficie p-5 shadow-marca borde-marca sm:p-8"
+  >
+    <p class="leading-7 text-texto">
+      Completa tus datos. Se abrirá WhatsApp con tu consulta lista para enviar.
+    </p>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div class="grid gap-2">
+        <label for="nombre" class="font-semibold">Nombre</label>
+        <input
+          id="nombre"
+          name="nombre"
+          autocomplete="name"
+          required
+          class="min-h-12 min-w-0 rounded-marca bg-fondo px-4 text-texto borde-marca"
+        />
+      </div>
+      <div class="grid gap-2">
+        <label for="telefono" class="font-semibold">Teléfono</label>
+        <input
+          id="telefono"
+          name="telefono"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          required
+          class="min-h-12 min-w-0 rounded-marca bg-fondo px-4 text-texto borde-marca"
+        />
+      </div>
+    </div>
+    <div class="grid gap-2">
+      <label for="servicio" class="font-semibold">Servicio de interés</label>
+      <select
+        id="servicio"
+        name="servicio"
+        required
+        class="min-h-12 min-w-0 rounded-marca bg-fondo px-4 text-texto borde-marca"
+      >
+        <option value="" disabled selected>Selecciona una opción</option>
+        {servicios.map((servicio) => <option value={servicio}>{servicio}</option>)}
+        <option value="Otro">Otro / tengo una consulta</option>
+      </select>
+    </div>
+    <div class="grid gap-2">
+      <label for="mensaje" class="font-semibold">Mensaje</label>
+      <textarea
+        id="mensaje"
+        name="mensaje"
+        rows="5"
+        required
+        class="min-w-0 rounded-marca bg-fondo px-4 py-3 text-texto borde-marca"></textarea>
+    </div>
+    <div>
+      <Boton type="submit">Enviar consulta</Boton>
+    </div>
+  </form>
+  <script>
+    const formulario = document.querySelector<HTMLFormElement>("#formulario-contacto");
+
+    formulario?.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const datos = new FormData(formulario);
+      const mensaje = [
+        "Hola, quiero consultar sobre una cita en Oral Face.",
+        `Nombre: ${datos.get("nombre")}`,
+        `Teléfono: ${datos.get("telefono")}`,
+        `Servicio de interés: ${datos.get("servicio")}`,
+        `Mensaje: ${datos.get("mensaje")}`,
+      ].join("\n");
+
+      const url = new URL("https://wa.me/593991335357");
+      url.searchParams.set("text", mensaje);
+      window.location.assign(url);
+    });
+  </script>
+</Seccion>

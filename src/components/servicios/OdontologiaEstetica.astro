@@ -1,0 +1,42 @@
+---
+import Seccion from "../ui/Seccion.astro";
+
+const tratamientos = [
+  {
+    nombre: "Odontología general",
+    detalle: "Limpieza dental, restauraciones y ortodoncia.",
+    numero: "01",
+  },
+  {
+    nombre: "Estética dental",
+    detalle: "Diseño de sonrisa, blanqueamiento y restauraciones estéticas.",
+    numero: "02",
+  },
+];
+---
+
+<Seccion
+  id="odontologia-estetica"
+  etiqueta="Salud y estética dental"
+  titulo="Odontología general y estética dental"
+>
+  <div class="grid gap-5 md:grid-cols-2" data-revelar-cascada>
+    {
+      tratamientos.map((tratamiento) => (
+        <article class="flex h-full flex-col rounded-marca bg-superficie p-6 shadow-marca borde-marca md:p-8">
+          <p class="text-sm font-semibold tracking-widest text-texto uppercase">
+            {tratamiento.numero}
+          </p>
+          <h3 class="mt-4 text-2xl font-bold">{tratamiento.nombre}</h3>
+          <p class="mt-3 flex-1 text-base leading-7 text-texto">{tratamiento.detalle}</p>
+          <a
+            class="mt-6 inline-flex min-h-11 w-fit items-center font-semibold underline underline-offset-4 hover:no-underline"
+            href="/contacto#agendar"
+          >
+            Consultar
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</Seccion>

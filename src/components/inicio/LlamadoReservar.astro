@@ -1,0 +1,16 @@
+---
+import Boton from "../ui/Boton.astro";
+import Seccion from "../ui/Seccion.astro";
+---
+
+<Seccion id="llamado-reservar" etiqueta="Siguiente paso" titulo="Agenda una valoración">
+  <div
+    class="flex flex-col items-start justify-between gap-6 rounded-marca bg-marca p-6 text-marca-contraste shadow-marca md:flex-row md:items-center md:p-10"
+  >
+    <p class="max-w-2xl text-lg leading-8">
+      Escríbenos para consultar disponibilidad, resolver tus dudas y conocer las opciones de
+      atención.
+    </p>
+    <Boton href="/contacto#agendar">Agendar cita</Boton>
+  </div>
+</Seccion>

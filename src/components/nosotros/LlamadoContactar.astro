@@ -1,0 +1,20 @@
+---
+import Boton from "../ui/Boton.astro";
+import Seccion from "../ui/Seccion.astro";
+---
+
+<Seccion
+  id="llamado-contactar"
+  etiqueta="Estamos para atenderte"
+  titulo="Conversemos sobre tu atención"
+>
+  <div
+    class="flex flex-col items-center gap-6 rounded-marca bg-marca p-7 text-center text-marca-contraste shadow-marca md:p-10"
+  >
+    <p class="max-w-2xl text-lg leading-8">
+      Escríbenos para consultar disponibilidad, resolver tus dudas y conocer las opciones de
+      atención.
+    </p>
+    <Boton href="/contacto">Contactar</Boton>
+  </div>
+</Seccion>

@@ -1,0 +1,31 @@
+---
+import Seccion from "../ui/Seccion.astro";
+
+const sedes = [
+  {
+    nombre: "Quito norte",
+    direccion: "Av. República del Salvador y Portugal",
+    numero: "01",
+  },
+  {
+    nombre: "Quito sur",
+    direccion:
+      "Sector Solanda, calles Benancio Estandoque y Antonio Arellano, a pocos metros de la estación del Metro Solanda",
+    numero: "02",
+  },
+];
+---
+
+<Seccion id="sedes-quito" etiqueta="Encuéntranos en Quito" titulo="Sedes Quito norte y sur">
+  <div class="grid gap-5 md:grid-cols-2" data-revelar-cascada>
+    {
+      sedes.map((sede) => (
+        <article class="rounded-marca bg-superficie p-6 shadow-marca borde-marca md:p-8">
+          <p class="text-sm font-semibold tracking-widest text-texto uppercase">{sede.numero}</p>
+          <h3 class="mt-4 text-2xl font-bold">{sede.nombre}</h3>
+          <address class="mt-4 text-base leading-7 text-texto not-italic">{sede.direccion}</address>
+        </article>
+      ))
+    }
+  </div>
+</Seccion>

@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import Boton from "../ui/Boton.astro";
+import Contenedor from "../ui/Contenedor.astro";
+import portada from "../../../pack/imagenes/portada-sonrisa.jpg";
+---
+
+<section id="portada" class="overflow-hidden py-12 md:py-20">
+  <Contenedor class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+    <div class="max-w-2xl" data-revelar>
+      <p class="mb-4 text-sm font-semibold tracking-[0.18em] text-texto-suave uppercase">
+        Odontología y estética facial en Quito
+      </p>
+      <h1 class="text-4xl leading-tight font-bold tracking-tight sm:text-5xl lg:text-6xl">
+        Tu sonrisa, tu mejor expresión.
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-8 text-texto-suave">
+        En Oral Face cuidamos tu sonrisa y tu expresión con servicios odontológicos y de estética
+        facial. Conoce las opciones de atención y consulta por una valoración.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Boton href="/contacto#agendar">Agendar cita</Boton>
+        <Boton href="/servicios" variante="secundario">Ver servicios</Boton>
+      </div>
+    </div>
+    <div class="min-w-0" data-revelar>
+      <Image
+        src={portada}
+        alt="Persona sonriendo con naturalidad"
+        inferSize
+        class="w-full rounded-marca object-cover shadow-marca"
+      />
+    </div>
+  </Contenedor>
+</section>

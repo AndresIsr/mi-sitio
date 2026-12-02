@@ -1,0 +1,26 @@
+---
+import Seccion from "../ui/Seccion.astro";
+
+const valores = ["Profesional", "Cercana", "Moderna"];
+---
+
+<Seccion
+  id="enfoque-atencion"
+  etiqueta="Nuestro enfoque"
+  titulo="Enfoque de atención personalizada"
+>
+  <p class="max-w-3xl text-lg leading-8 text-texto">
+    En Oral Face queremos que cada paciente conozca sus opciones de atención y pueda resolver sus
+    dudas antes de iniciar un tratamiento.
+  </p>
+  <ul class="mt-8 grid gap-4 sm:grid-cols-3" data-revelar-cascada>
+    {
+      valores.map((valor, indice) => (
+        <li class="rounded-marca bg-superficie p-5 shadow-marca borde-marca">
+          <span class="text-sm font-semibold tracking-widest text-texto">0{indice + 1}</span>
+          <p class="mt-3 text-xl font-bold">{valor}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Seccion>

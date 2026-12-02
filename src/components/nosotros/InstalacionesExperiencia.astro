@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import clinica from "../../../pack/imagenes/clinica-interior.jpg";
+---
+
+<Seccion
+  id="instalaciones-experiencia"
+  etiqueta="Espacios de atención"
+  titulo="Instalaciones y experiencia"
+>
+  <div class="grid min-w-0 items-center gap-8 md:grid-cols-2">
+    <Image
+      src={clinica}
+      alt="Representación de una recepción de clínica odontológica"
+      inferSize
+      class="w-full rounded-marca object-cover shadow-marca"
+      data-revelar
+    />
+    <div class="rounded-marca bg-superficie p-6 shadow-marca borde-marca md:p-8" data-revelar>
+      <h3 class="text-2xl font-bold">Una atención pensada para ti</h3>
+      <p class="mt-4 text-lg leading-8 text-texto">
+        En Oral Face puedes conocer las opciones de atención y resolver tus dudas antes de iniciar
+        un tratamiento.
+      </p>
+    </div>
+  </div>
+</Seccion>

@@ -1,0 +1,38 @@
+---
+import Seccion from "../ui/Seccion.astro";
+
+const tratamientos = [
+  "Armonización facial",
+  "Rinomodelación",
+  "Aumento de labios",
+  "Proyección de mentón",
+  "Ácido hialurónico",
+  "Botox",
+];
+---
+
+<Seccion id="estetica-facial" etiqueta="Armonía del rostro" titulo="Estética facial">
+  <div
+    class="grid gap-8 rounded-marca bg-superficie p-6 shadow-marca borde-marca md:grid-cols-[0.8fr_1.2fr] md:items-center md:p-10"
+  >
+    <p class="text-lg leading-8 text-texto">
+      Cada tratamiento debe comenzar con una valoración profesional. Consulta las opciones de
+      atención disponibles para ti.
+    </p>
+    <ul class="grid gap-3 sm:grid-cols-2" data-revelar-cascada>
+      {
+        tratamientos.map((tratamiento) => (
+          <li class="rounded-marca bg-fondo px-4 py-3 font-semibold text-texto borde-marca">
+            {tratamiento}
+          </li>
+        ))
+      }
+    </ul>
+    <a
+      class="inline-flex min-h-11 w-fit items-center font-semibold underline underline-offset-4 hover:no-underline md:col-start-2"
+      href="/contacto#agendar"
+    >
+      Consultar
+    </a>
+  </div>
+</Seccion>

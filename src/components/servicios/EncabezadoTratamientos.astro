@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import Boton from "../ui/Boton.astro";
+import Contenedor from "../ui/Contenedor.astro";
+import consulta from "../../../pack/imagenes/servicios-consulta.jpg";
+---
+
+<section id="encabezado-tratamientos" class="py-12 md:py-20">
+  <Contenedor class="grid min-w-0 items-center gap-10 lg:grid-cols-2 lg:gap-14">
+    <div class="max-w-2xl" data-revelar>
+      <p class="mb-4 text-sm font-semibold tracking-[0.18em] text-texto uppercase">
+        Servicios Oral Face
+      </p>
+      <h1 class="text-4xl leading-tight font-bold tracking-tight sm:text-5xl lg:text-6xl">
+        Tratamientos para tu sonrisa y tu rostro.
+      </h1>
+      <p class="mt-6 text-lg leading-8 text-texto">
+        Conoce las opciones de atención de Oral Face. Cada tratamiento debe comenzar con una
+        valoración profesional.
+      </p>
+      <div class="mt-8">
+        <Boton href="/contacto#agendar">Agendar una valoración</Boton>
+      </div>
+    </div>
+    <Image
+      src={consulta}
+      alt="Profesional conversando con una paciente en un consultorio odontológico"
+      inferSize
+      class="w-full rounded-marca object-cover shadow-marca"
+      data-revelar
+    />
+  </Contenedor>
+</section>
