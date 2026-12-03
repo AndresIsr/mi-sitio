@@ -1,0 +1,85 @@
+---
+/*
+  GADGET 10 · Antes y después
+  Dos fotos una encima de otra y una barra que se arrastra para compararlas.
+  Funciona con mouse, dedo y teclado (flechas izquierda y derecha).
+
+  Uso:
+    import AntesDespues from "../components/gadgets/AntesDespues.astro";
+    <AntesDespues
+      antes="/obras/sala-antes.jpg"
+      despues="/obras/sala-despues.jpg"
+      alt="Sala antes y después de la remodelación"
+    />
+
+  Las dos fotos deben tener EXACTAMENTE el mismo tamaño y encuadre (ej. 1200 x 800 px),
+  y van en public/.
+*/
+
+interface Props {
+  antes: string;
+  despues: string;
+  alt: string; // describe la comparación completa
+  textoAntes?: string;
+  textoDespues?: string;
+}
+
+const { antes, despues, alt, textoAntes = "Antes", textoDespues = "Después" } = Astro.props;
+---
+
+<div
+  class="antes-despues relative overflow-hidden rounded-marca borde-marca"
+  style="--pos: 50%"
+  data-revelar
+>
+  <img src={despues} alt={alt} loading="lazy" draggable="false" class="block w-full select-none" />
+  <img
+    src={antes}
+    alt=""
+    loading="lazy"
+    draggable="false"
+    class="absolute inset-0 h-full w-full object-cover select-none"
+    style="clip-path: inset(0 calc(100% - var(--pos)) 0 0)"
+  />
+
+  <span
+    class="pointer-events-none absolute top-3 left-3 rounded-marca bg-fondo px-3 py-1 text-sm font-bold text-texto"
+  >
+    {textoAntes}
+  </span>
+  <span
+    class="pointer-events-none absolute top-3 right-3 rounded-marca bg-fondo px-3 py-1 text-sm font-bold text-texto"
+  >
+    {textoDespues}
+  </span>
+
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-y-0 w-1 -translate-x-1/2 bg-marca"
+    style="left: var(--pos)"
+  >
+    <span
+      class="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-marca font-bold text-marca-contraste borde-marca"
+    >
+      ↔
+    </span>
+  </span>
+
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    aria-label={`Comparar ${textoAntes.toLowerCase()} y ${textoDespues.toLowerCase()}`}
+    class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+  />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".antes-despues").forEach((caja) => {
+    const control = caja.querySelector<HTMLInputElement>("input[type=range]");
+    control?.addEventListener("input", () => {
+      caja.style.setProperty("--pos", `${control.value}%`);
+    });
+  });
+</script>
